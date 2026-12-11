@@ -1,12 +1,35 @@
-# terraform-aws-pypi
+<p align="center">
+  <a href="https://coldwheel.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/coldwheel-dev/terraform-aws-pypi/main/docs/logo-light.svg">
+      <img src="https://raw.githubusercontent.com/coldwheel-dev/terraform-aws-pypi/main/docs/logo.svg" alt="Coldwheel" width="300">
+    </picture>
+  </a>
+</p>
 
-[![CI](https://github.com/coldwheel-dev/terraform-aws-pypi/actions/workflows/ci.yml/badge.svg)](https://github.com/coldwheel-dev/terraform-aws-pypi/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/coldwheel-dev/terraform-aws-pypi)](https://github.com/coldwheel-dev/terraform-aws-pypi/releases)
-[![License](https://img.shields.io/github/license/coldwheel-dev/terraform-aws-pypi)](LICENSE)
+<h3 align="center">A private PyPI index on AWS that makes new pypi.org releases wait a week</h3>
+
+<p align="center">
+  <a href="https://github.com/coldwheel-dev/terraform-aws-pypi/actions/workflows/ci.yml"><img src="https://github.com/coldwheel-dev/terraform-aws-pypi/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/coldwheel-dev/terraform-aws-pypi/releases"><img src="https://img.shields.io/github/v/release/coldwheel-dev/terraform-aws-pypi" alt="Release"></a>
+  <a href="https://registry.terraform.io/modules/coldwheel-dev/pypi/aws"><img src="https://img.shields.io/badge/terraform-registry-7B42BC?logo=terraform" alt="Terraform Registry"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/coldwheel-dev/terraform-aws-pypi" alt="License"></a>
+</p>
+
+# terraform-aws-pypi
 
 Terraform module for a private PyPI index on AWS with a dependency cooldown. Your own packages are served from S3, everything
 else comes from pypi.org, and new pypi.org releases are hidden for 7 days, so a compromised release is usually found and
 removed before your builds can install it.
+
+- **Cooldown for new releases.** pip, uv and Poetry resolve to the newest version that is at least 7 days old. No lockfile
+  or client changes.
+- **One URL for everything.** Private wheels and public packages behind one `--index-url`, with Basic Auth for laptops and
+  CI. No AWS credentials on clients.
+- **Private names stay private.** pypi.org is never asked for a package you host, so dependency confusion can't swap it.
+- **No servers.** S3, CloudFront and Lambda@Edge in your own account, under $1 a month for a small team.
+
+![How it works: laptops and CI use one URL served by CloudFront and Lambda@Edge in your AWS account; private wheels come from S3, public packages from pypi.org with files younger than the cooldown left out](https://raw.githubusercontent.com/coldwheel-dev/terraform-aws-pypi/main/docs/architecture.png)
 
 It is the free edition of [Coldwheel](https://coldwheel.dev) and a thin wrapper around
 [frach/serverless-pypi-index/aws](https://registry.terraform.io/modules/frach/serverless-pypi-index/aws) with safer defaults.
@@ -51,8 +74,16 @@ every file uploaded less than `upstream_cooldown_days` ago. pip, uv and Poetry t
 enough. Packages in your bucket and packages listed in `upstream_cooldown_exclude` are not affected. Set
 `upstream_cooldown_days = 0` to turn it off.
 
+![Timeline: httpx 0.29.1, published 2 days ago, is held for 5 more days; a package excluded from the cooldown is served at once; httpx 0.29.0, published 18 days ago, is served; your private package is served from S3 and pypi.org is never asked](https://raw.githubusercontent.com/coldwheel-dev/terraform-aws-pypi/main/docs/cooldown-timeline.png)
+
 Custom domains, authentication, uploads and client configuration are described in the
 [base module's README](https://github.com/frach/terraform-aws-serverless-pypi-index#readme).
+
+## Coldwheel Pro
+
+The cooldown keeps out what is caught within a week. Coldwheel Pro, in development, adds a feed of known malicious versions
+that are blocked at once, alerts when something you already installed is flagged later, CI logins with OIDC and an audit log,
+all in your own account. [Join the waitlist](https://coldwheel.dev).
 
 ## Examples
 
