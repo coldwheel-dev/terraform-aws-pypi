@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Features
+
+* Base module `frach/serverless-pypi-index/aws` 0.6.0, with its fixes: index pages load in big buckets, a percent-encoded project name no longer skips private packages, an empty password no longer lets a user in, and the edge function can no longer read package files.
+* Index policy: `policy_s3_bucket`, `policy_s3_key` and `policy_cache_ttl` point the index at a file with blocked versions, cooldown exemptions and an allowlist. The `policy_writer_policy_json` output is the IAM policy for whatever writes the file.
+* `upload_concurrency` limits how many uploads run at the same time.
+
 ## [0.2.0] - 2026-11-26
 
 ### Features

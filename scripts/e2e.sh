@@ -58,7 +58,23 @@ up() {
   aws cloudfront wait distribution-deployed --id "$(out cloudfront_distribution_id)"
 }
 
+# A new *.cloudfront.net name can take a few minutes more to resolve, and a resolver that was asked too early
+# caches the miss (macOS does), so the suite waits until the name resolves here.
+wait_for_dns() {
+  local host
+  host="$(out index_url | sed -E 's#^https://([^/]+).*#\1#')"
+  log "Waiting for $host to resolve"
+  for _ in $(seq 1 60); do
+    python3 -c 'import socket, sys; socket.getaddrinfo(sys.argv[1], 443)' "$host" 2>/dev/null && return 0
+    sleep 10
+  done
+  echo "$host still doesn't resolve after 10 minutes" >&2
+  return 1
+}
+
 run_tests() {
+  wait_for_dns
+
   log "Fetching the end-to-end suite of $BASE_REPO v$BASE_VERSION"
   mkdir -p "$WORK/base"
   curl -sSfL "https://codeload.github.com/$BASE_REPO/tar.gz/refs/tags/v$BASE_VERSION" |

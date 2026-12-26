@@ -113,7 +113,7 @@ parity: $(TFDOCS) ## Check that every input and output of the pinned base module
 	@terraform init -backend=false -input=false >/dev/null
 	@$(TFDOCS) json --output-file "" . >.terraform/wrapper-docs.json
 	@$(TFDOCS) json --output-file "" .terraform/modules/pypi >.terraform/base-docs.json
-	@python3 scripts/check-base-parity.py .terraform/wrapper-docs.json .terraform/base-docs.json main.tf
+	@python3 scripts/check-base-parity.py .terraform/wrapper-docs.json .terraform/base-docs.json . .terraform/modules/pypi
 
 .PHONY: e2e
 e2e: ## Deploy to the E2E_PROFILE account, run the base module's e2e suite, destroy (KEEP=1 keeps it up)

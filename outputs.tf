@@ -23,6 +23,11 @@ output "uploader_policy_json" {
   value       = module.pypi.uploader_policy_json
 }
 
+output "policy_writer_policy_json" {
+  description = "IAM policy JSON for whatever writes the index policy file: put the file, then invalidate /simple/* (null without policy_s3_bucket)"
+  value       = module.pypi.policy_writer_policy_json
+}
+
 output "s3_bucket_id" {
   description = "The name of the S3 bucket"
   value       = module.pypi.s3_bucket_id
