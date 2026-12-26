@@ -76,7 +76,7 @@ enough. Packages in your bucket and packages listed in `upstream_cooldown_exclud
 
 ![Timeline: httpx 0.29.1, published 2 days ago, is held for 5 more days; a package excluded from the cooldown is served at once; httpx 0.29.0, published 18 days ago, is served; your private package is served from S3 and pypi.org is never asked](https://raw.githubusercontent.com/coldwheel-dev/terraform-aws-pypi/main/docs/cooldown-timeline.png)
 
-Custom domains, authentication, uploads and client configuration are described in the
+Custom domains, authentication, uploads, the index policy file and client configuration are described in the
 [base module's README](https://github.com/frach/terraform-aws-serverless-pypi-index#readme).
 
 ## Coldwheel Pro

@@ -52,6 +52,11 @@ run "defaults" {
     condition     = output.upload_url == null && output.upload_secret_arn == null
     error_message = "Uploads must stay off by default."
   }
+
+  assert {
+    condition     = output.policy_writer_policy_json == null
+    error_message = "The index policy must stay off by default."
+  }
 }
 
 run "opt_out" {
@@ -89,5 +94,19 @@ run "upload_enabled" {
   assert {
     condition     = output.upload_url != null && endswith(output.upload_url, "/upload/") && output.upload_secret_arn != null
     error_message = "upload_enabled must be passed through and expose the upload URL and secret."
+  }
+}
+
+run "index_policy" {
+  command = apply
+
+  variables {
+    policy_s3_bucket = "my-policy"
+    policy_s3_key    = "rules/pypi.json"
+  }
+
+  assert {
+    condition     = strcontains(output.policy_writer_policy_json, "arn:aws:s3:::my-policy/rules/pypi.json")
+    error_message = "The policy bucket and key must be passed through to the writer's IAM policy."
   }
 }

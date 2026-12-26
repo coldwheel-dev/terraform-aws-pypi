@@ -12,7 +12,7 @@ make e2e         # deploy to a sandbox account, run the base module's end-to-end
 
 When the base module adds an input or output, add it to `variables.tf`, `main.tf` and `outputs.tf` with the same type,
 default and description, bump `version` in `main.tf`, and add a line to `## [Unreleased]` in `CHANGELOG.md`. `make parity` (also in CI) fails until
-every input and output of the pinned version is passed through with the same type, default and description; only `name`,
+every input and output of the pinned version is passed through with the same type, default, description and validation; only `name`,
 `auth_enabled`, `upstream_enabled` and `upstream_cooldown_days` may have other defaults.
 
 ## End-to-end test
