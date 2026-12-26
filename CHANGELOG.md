@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
 ### Features
 
 * Base module `frach/serverless-pypi-index/aws` 0.6.0, with its fixes: index pages load in big buckets, a percent-encoded project name no longer skips private packages, an empty password no longer lets a user in, and the edge function can no longer read package files.
@@ -27,6 +29,7 @@ All notable changes to this project will be documented in this file.
 
 * First version: wraps `frach/serverless-pypi-index/aws` 0.3.0 with Basic Auth, the pypi.org fallback and a 7-day upstream cooldown on by default.
 
-[Unreleased]: https://github.com/coldwheel-dev/terraform-aws-pypi/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/coldwheel-dev/terraform-aws-pypi/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/coldwheel-dev/terraform-aws-pypi/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/coldwheel-dev/terraform-aws-pypi/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/coldwheel-dev/terraform-aws-pypi/releases/tag/v0.1.0
