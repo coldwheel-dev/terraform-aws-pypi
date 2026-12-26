@@ -198,11 +198,46 @@ variable "upload_enabled" {
   default     = false
 }
 
+variable "upload_concurrency" {
+  description = "Reserved concurrency of the upload function, which limits concurrent uploads. No limit when null"
+  type        = number
+  default     = null
+
+  validation {
+    condition     = var.upload_concurrency == null ? true : var.upload_concurrency >= 1 && floor(var.upload_concurrency) == var.upload_concurrency
+    error_message = "upload_concurrency must be a whole number, at least 1."
+  }
+}
+
 variable "upload_credentials" {
   description = "Map of username => password allowed to upload, stored in its own Secrets Manager secret (separate from `auth_credentials`). Values end up in Terraform state; leave empty to populate the secret out-of-band as a JSON object of username/password pairs"
   type        = map(string)
   default     = {}
   sensitive   = true
+}
+
+# Index policy variables
+variable "policy_s3_bucket" {
+  description = "Bucket with an index policy file (blocked versions, an allowlist of upstream projects, cooldown exemptions) that the edge function reads at runtime, so the rules change without a deploy. null disables it. The bucket must be in the provider's region and must not be the index bucket (its objects are served to clients). Format: README, \"Index policy\""
+  type        = string
+  default     = null
+}
+
+variable "policy_s3_key" {
+  description = "Key of the index policy file in policy_s3_bucket (JSON, optionally gzip-compressed)"
+  type        = string
+  default     = "policy.json"
+}
+
+variable "policy_cache_ttl" {
+  description = "Seconds the edge function keeps the index policy before checking S3 for a new one. Generated index pages are also cached by CloudFront (cloudfront_ttl_*), so invalidate /simple/* after changing the policy"
+  type        = number
+  default     = 60
+
+  validation {
+    condition     = var.policy_cache_ttl >= 0 && var.policy_cache_ttl <= 3600
+    error_message = "policy_cache_ttl must be between 0 and 3600 seconds."
+  }
 }
 
 

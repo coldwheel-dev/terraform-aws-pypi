@@ -105,7 +105,7 @@ No providers.
 
 | Name | Source | Version |
 | ---- | ------ | ------- |
-| <a name="module_pypi"></a> [pypi](#module\_pypi) | frach/serverless-pypi-index/aws | 0.4.0 |
+| <a name="module_pypi"></a> [pypi](#module\_pypi) | frach/serverless-pypi-index/aws | 0.6.0 |
 
 ## Resources
 
@@ -135,6 +135,9 @@ No resources.
 | <a name="input_cloudfront_web_acl_id"></a> [cloudfront\_web\_acl\_id](#input\_cloudfront\_web\_acl\_id) | ARN of a WAFv2 web ACL (scope CLOUDFRONT, in us-east-1) to associate with the distribution, e.g. for rate limiting or IP allow-lists | `string` | `null` | no |
 | <a name="input_log_retention_in_days"></a> [log\_retention\_in\_days](#input\_log\_retention\_in\_days) | Retention of the Lambda@Edge log group in us-east-1. Log groups that Lambda@Edge creates in other regions are not managed by this module | `number` | `30` | no |
 | <a name="input_name"></a> [name](#input\_name) | Name (prefix) of the resources created by this module. Must be unique per AWS account, so the module can be deployed more than once | `string` | `"coldwheel"` | no |
+| <a name="input_policy_cache_ttl"></a> [policy\_cache\_ttl](#input\_policy\_cache\_ttl) | Seconds the edge function keeps the index policy before checking S3 for a new one. Generated index pages are also cached by CloudFront (cloudfront\_ttl\_*), so invalidate /simple/* after changing the policy | `number` | `60` | no |
+| <a name="input_policy_s3_bucket"></a> [policy\_s3\_bucket](#input\_policy\_s3\_bucket) | Bucket with an index policy file (blocked versions, an allowlist of upstream projects, cooldown exemptions) that the edge function reads at runtime, so the rules change without a deploy. null disables it. The bucket must be in the provider's region and must not be the index bucket (its objects are served to clients). Format: README, "Index policy" | `string` | `null` | no |
+| <a name="input_policy_s3_key"></a> [policy\_s3\_key](#input\_policy\_s3\_key) | Key of the index policy file in policy\_s3\_bucket (JSON, optionally gzip-compressed) | `string` | `"policy.json"` | no |
 | <a name="input_route53_zone_id"></a> [route53\_zone\_id](#input\_route53\_zone\_id) | ID of a Route 53 hosted zone in which to create A/AAAA alias records for every name in cloudfront\_aliases. When null, no DNS records are created | `string` | `null` | no |
 | <a name="input_s3_acceleration_status"></a> [s3\_acceleration\_status](#input\_s3\_acceleration\_status) | Acceleration status of the bucket | `string` | `"Suspended"` | no |
 | <a name="input_s3_acl"></a> [s3\_acl](#input\_s3\_acl) | Access control list for the bucket | `string` | `"private"` | no |
@@ -157,6 +160,7 @@ No resources.
 | <a name="input_s3_restrict_public_buckets"></a> [s3\_restrict\_public\_buckets](#input\_s3\_restrict\_public\_buckets) | Flag to restrict public buckets | `bool` | `true` | no |
 | <a name="input_s3_versioning"></a> [s3\_versioning](#input\_s3\_versioning) | Versioning configuration for the bucket | <pre>object({<br/>    status     = bool<br/>    mfa_delete = bool<br/>  })</pre> | <pre>{<br/>  "mfa_delete": false,<br/>  "status": true<br/>}</pre> | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags added to every resource that supports them | `map(string)` | `{}` | no |
+| <a name="input_upload_concurrency"></a> [upload\_concurrency](#input\_upload\_concurrency) | Reserved concurrency of the upload function, which limits concurrent uploads. No limit when null | `number` | `null` | no |
 | <a name="input_upload_credentials"></a> [upload\_credentials](#input\_upload\_credentials) | Map of username => password allowed to upload, stored in its own Secrets Manager secret (separate from `auth_credentials`). Values end up in Terraform state; leave empty to populate the secret out-of-band as a JSON object of username/password pairs | `map(string)` | `{}` | no |
 | <a name="input_upload_enabled"></a> [upload\_enabled](#input\_upload\_enabled) | Whether to accept uploads from twine, uv publish and poetry publish at <index host>/upload/. Uploads need their own credentials (`upload_credentials`), never overwrite an existing file and invalidate the cached index pages. Files are limited to about 4 MB by the Lambda request size | `bool` | `false` | no |
 | <a name="input_upstream_cooldown_days"></a> [upstream\_cooldown\_days](#input\_upstream\_cooldown\_days) | Hide upstream files uploaded less than this many days ago, so a freshly published (possibly malicious) release can't be installed until it has been public for a while. 0 disables the cooldown. Requires an upstream that serves PEP 691 JSON with PEP 700 upload times (pypi.org does) | `number` | `7` | no |
@@ -174,6 +178,7 @@ No resources.
 | <a name="output_cloudfront_distribution_id"></a> [cloudfront\_distribution\_id](#output\_cloudfront\_distribution\_id) | The ID of the CloudFront distribution (e.g. for /simple/* invalidations after uploads) |
 | <a name="output_cloudfront_pypi_index_url"></a> [cloudfront\_pypi\_index\_url](#output\_cloudfront\_pypi\_index\_url) | The domain name of the CloudFront distribution |
 | <a name="output_index_url"></a> [index\_url](#output\_index\_url) | The URL of the PEP 503 simple index, to pass to pip/uv as --index-url (uses the first custom domain when set) |
+| <a name="output_policy_writer_policy_json"></a> [policy\_writer\_policy\_json](#output\_policy\_writer\_policy\_json) | IAM policy JSON for whatever writes the index policy file: put the file, then invalidate /simple/* (null without policy\_s3\_bucket) |
 | <a name="output_s3_bucket_arn"></a> [s3\_bucket\_arn](#output\_s3\_bucket\_arn) | The ARN of the S3 bucket |
 | <a name="output_s3_bucket_domain_name"></a> [s3\_bucket\_domain\_name](#output\_s3\_bucket\_domain\_name) | The regional domain name of the S3 bucket |
 | <a name="output_s3_bucket_id"></a> [s3\_bucket\_id](#output\_s3\_bucket\_id) | The name of the S3 bucket |

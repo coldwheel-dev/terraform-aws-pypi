@@ -1,6 +1,6 @@
 module "pypi" {
   source  = "frach/serverless-pypi-index/aws"
-  version = "0.4.0"
+  version = "0.6.0"
 
   name                                         = var.name
   tags                                         = var.tags
@@ -29,7 +29,11 @@ module "pypi" {
   upstream_cooldown_days                       = var.upstream_cooldown_days
   upstream_cooldown_exclude                    = var.upstream_cooldown_exclude
   upload_enabled                               = var.upload_enabled
+  upload_concurrency                           = var.upload_concurrency
   upload_credentials                           = var.upload_credentials
+  policy_s3_bucket                             = var.policy_s3_bucket
+  policy_s3_key                                = var.policy_s3_key
+  policy_cache_ttl                             = var.policy_cache_ttl
   s3_create_bucket                             = var.s3_create_bucket
   s3_bucket_name                               = var.s3_bucket_name
   s3_force_destroy                             = var.s3_force_destroy
