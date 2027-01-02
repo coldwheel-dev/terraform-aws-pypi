@@ -81,9 +81,10 @@ Custom domains, authentication, uploads, the index policy file and client config
 
 ## Coldwheel Pro
 
-The cooldown keeps out what is caught within a week. Coldwheel Pro, in development, adds a feed of known malicious versions
-that are blocked at once, alerts when something you already installed is flagged later, CI logins with OIDC and an audit log,
-all in your own account. [Join the waitlist](https://coldwheel.dev).
+The cooldown keeps out what is caught within a week. [Coldwheel Pro](https://coldwheel.dev/#plans) adds a feed of known
+malicious versions that are blocked at once, alerts when something you already installed is flagged later, CI logins with OIDC,
+an audit log and an admin UI, all in your own account. It takes the same inputs, so moving to it is a change of `source` and
+`version`. [Try the admin UI with sample data](https://coldwheel.dev/pro/demo/).
 
 ## Examples
 
