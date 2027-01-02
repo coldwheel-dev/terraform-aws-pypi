@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Documentation
+
+* README: Coldwheel Pro is available, with a link to the plans and the demo.
+
 ## [0.3.0] - 2026-12-27
 
 ### Features
